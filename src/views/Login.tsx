@@ -85,8 +85,8 @@ const Login = ({ mode }: { mode: Mode }) => {
   } = useForm<FormData>({
     resolver: valibotResolver(schema),
     defaultValues: {
-      email: 'admin@materialize.com',
-      password: 'admin'
+      email: 'admin@mail.com',
+      password: 'Admin@1111'
     }
   })
 
@@ -116,9 +116,13 @@ const Login = ({ mode }: { mode: Mode }) => {
       router.replace(getLocalizedUrl(redirectURL, locale as Locale))
     } else {
       if (res?.error) {
-        const error = JSON.parse(res.error)
-
-        setErrorState(error)
+        try {
+          const parsed = JSON.parse(res.error) as { userMessage?: string; message?: string[] }
+          const userMessage = parsed.userMessage ?? parsed.message?.[0] ?? res.error
+          setErrorState({ message: [userMessage] })
+        } catch {
+          setErrorState({ message: [res.error] })
+        }
       }
     }
   }
