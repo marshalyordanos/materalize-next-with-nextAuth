@@ -8,6 +8,7 @@ import { SettingsProvider } from '@core/contexts/settingsContext'
 import ThemeProvider from '@components/theme'
 import ReduxProvider from '@/redux-store/ReduxProvider'
 import SyncSessionTokensToLocalStorage from '@/components/SyncSessionTokensToLocalStorage'
+import FetchSharedUserProfileOnLoad from '@/components/FetchSharedUserProfileOnLoad'
 
 // Styled Component Imports
 import AppReactToastify from '@/libs/styles/AppReactToastify'
@@ -34,7 +35,10 @@ const Providers = async (props: Props) => {
       <VerticalNavProvider>
         <SettingsProvider settingsCookie={settingsCookie} mode={mode}>
           <ThemeProvider direction={direction} systemMode={systemMode}>
-            <ReduxProvider>{children}</ReduxProvider>
+            <ReduxProvider>
+              <FetchSharedUserProfileOnLoad />
+              {children}
+            </ReduxProvider>
             <AppReactToastify direction={direction} hideProgressBar />
           </ThemeProvider>
         </SettingsProvider>

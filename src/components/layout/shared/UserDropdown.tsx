@@ -33,6 +33,10 @@ import { useSettings } from '@core/hooks/useSettings'
 // Util Imports
 import { getLocalizedUrl } from '@/utils/i18n'
 
+// Redux
+import { useSelector } from 'react-redux'
+import type { RootState } from '@/redux-store'
+
 // Styled component for badge content
 const BadgeContentSpan = styled('span')({
   width: 8,
@@ -44,7 +48,9 @@ const BadgeContentSpan = styled('span')({
 })
 
 const UserDropdown = () => {
+  const userProfile:any = useSelector((state: RootState) => state.userReducer.sharedProfile)
   // States
+  console.log("USER PROFILE", userProfile)
   const [open, setOpen] = useState(false)
 
   // Refs
@@ -55,6 +61,7 @@ const UserDropdown = () => {
   const { data: session } = useSession()
   const { settings } = useSettings()
   const { lang: locale } = useParams()
+  const sharedProfile = useSelector((state: RootState) => state.userReducer.sharedProfile)
 
   const handleDropdownOpen = () => {
     !open ? setOpen(true) : setOpen(false)
@@ -123,12 +130,17 @@ const UserDropdown = () => {
               <ClickAwayListener onClickAway={e => handleDropdownClose(e as MouseEvent | TouchEvent)}>
                 <MenuList>
                   <div className='flex items-center plb-2 pli-4 gap-2' tabIndex={-1}>
-                    <Avatar alt={session?.user?.name || ''} src={session?.user?.image || ''} />
+                    <Avatar alt={userProfile?.name || ''} src={session?.user?.image || ''} />
                     <div className='flex items-start flex-col'>
                       <Typography variant='body2' className='font-medium' color='text.primary'>
-                        {session?.user?.name || ''}
+                        {userProfile?.name || ''}
                       </Typography>
-                      <Typography variant='caption'>{session?.user?.email || ''}</Typography>
+                      <Typography variant='caption'>{userProfile?.email || ''}</Typography>
+                      {userProfile?.createdAt ? (
+                        <Typography variant='caption' className='text-[11px] !mt-1'>
+                          Profile: {userProfile.format ?? new Date(userProfile.createdAt).toLocaleString()}
+                        </Typography>
+                      ) : null}
                     </div>
                   </div>
                   <Divider className='mlb-1' />

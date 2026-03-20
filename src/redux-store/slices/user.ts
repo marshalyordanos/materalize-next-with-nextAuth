@@ -20,6 +20,7 @@ export const userSlice = createSlice({
   initialState,
   reducers: {
     setSharedProfile: (state, action: PayloadAction<SharedUserProfileData | null>) => {
+      console.log("SET SHARED PROFILE", action.payload)
       state.sharedProfile = action.payload
     },
     clearSharedProfile: state => {

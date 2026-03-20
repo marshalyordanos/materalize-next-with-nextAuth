@@ -136,7 +136,7 @@ export const AUTH_OPTIONS: NextAuthOptions = {
   providers: [
     CredentialsProvider({
       id: 'credentials',
-      name: 'credentials',
+      name: 'credentials',  
       type: 'credentials' as const,
       credentials: {
         email: { label: 'Email', type: 'email' },

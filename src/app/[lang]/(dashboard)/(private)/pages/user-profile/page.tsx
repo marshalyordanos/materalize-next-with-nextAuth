@@ -9,7 +9,6 @@ import type { Data } from '@/types/pages/profileTypes'
 
 // Component Imports
 import UserProfile from '@views/pages/user-profile'
-import SharedUserProfileFromApi from '@views/pages/user-profile/SharedUserProfileFromApi'
 
 // Data Imports
 import { getProfileData } from '@/app/server/actions'
@@ -49,12 +48,7 @@ const ProfilePage = async () => {
   // Vars
   const data = await getProfileData()
 
-  return (
-    <>
-      <SharedUserProfileFromApi />
-      <UserProfile data={data} tabContentList={tabContentList(data)} />
-    </>
-  )
+  return <UserProfile data={data} tabContentList={tabContentList(data)} />
 }
 
 export default ProfilePage
