@@ -103,6 +103,7 @@ const Login = ({ mode }: { mode: Mode }) => {
   const handleClickShowPassword = () => setIsPasswordShown(show => !show)
 
   const onSubmit: SubmitHandler<FormData> = async (data: FormData) => {
+    console.log('data login', data)
     const res = await signIn('credentials', {
       email: data.email,
       password: data.password,

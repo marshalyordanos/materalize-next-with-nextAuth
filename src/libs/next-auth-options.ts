@@ -42,7 +42,9 @@ type User = {
 
 // region Login With Credentials
 async function loginWithCredentials(email: string, password: string): Promise<User | null> {
+  console.log('loginWithCredentials',LOGIN_URL,  Env.NEXT_PUBLIC_NEST_API_KEY)
   try {
+    console.log('loginWithCredentials',LOGIN_URL, email, password)
     const response: AxiosResponse<AuthResponse> = await axios.post(
       LOGIN_URL,
       {
@@ -55,9 +57,11 @@ async function loginWithCredentials(email: string, password: string): Promise<Us
           'x-api-key': Env.NEXT_PUBLIC_NEST_API_KEY,
           'Content-Type': 'application/json',
         },
+        timeout: 5000, // 10 seconds timeout
       },
     );
 
+    console.log('response',response)
     if (response.status !== 200) {
       return null;
     }
@@ -77,6 +81,8 @@ async function loginWithCredentials(email: string, password: string): Promise<Us
 
     return user;
   } catch (error) {
+    console.log('error',error)
+    console.error('error',error)
     throw new Error(JSON.stringify(parseApiError(error)));
   }
 }
