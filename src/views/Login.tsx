@@ -85,8 +85,8 @@ const Login = ({ mode }: { mode: Mode }) => {
   } = useForm<FormData>({
     resolver: valibotResolver(schema),
     defaultValues: {
-      email: 'admin@mail.com',
-      password: 'Admin@1111'
+      email: 'superadmin@mail.com',
+      password: 'aaAA@123'
     }
   })
 
@@ -107,6 +107,12 @@ const Login = ({ mode }: { mode: Mode }) => {
     const res = await signIn('credentials', {
       email: data.email,
       password: data.password,
+        device: JSON.stringify({
+          fingerprint: "abc123def456ghi789jkl012mno345pq",
+          name: "John's iPhone 12",
+          platform: "ios",
+          notificationToken: "fcm_token_1234567890abcdef"
+        }),
       redirect: false
     })
 

@@ -9,18 +9,22 @@ import { api } from '@/api-request'
 import { parseApiError } from '@/utils/error.parse'
 import type { FrontendError } from '@/types/common/error/error.type'
 import { setSharedProfile, clearSharedProfile } from '@/redux-store/slices/user'
+import type { SharedUserProfileData as ReduxSharedUserProfileData } from '@/redux-store/slices/user'
+import { SharedUserProfileData, SharedUserProfileResponse } from '@/types/profile'
 
-export type SharedUserProfileData = {
-  date?: string
-  format?: string
-  timestamp?: number
-}
+/**
+ * Types defining the structure of the shared user profile API response,
+ * based on the provided response sample.
+ */
 
-export type SharedUserProfileResponse = {
-  statusCode: number
-  message: string
-  _metadata?: unknown
-  data?: SharedUserProfileData
+
+// Helper function to map API SharedUserProfileData to Redux's SharedUserProfileData (identity mapping if identical)
+const mapToReduxSharedUserProfileData = (
+  data: SharedUserProfileData | null
+): ReduxSharedUserProfileData | null => {
+  // If the types are guaranteed to be structurally identical, this cast is safe.
+  // Otherwise, implement a mapping here.
+  return data as unknown as ReduxSharedUserProfileData | null
 }
 
 export const useSharedUserProfile = () => {
@@ -37,7 +41,6 @@ export const useSharedUserProfile = () => {
     queryFn: async () => {
       try {
         const res = await api.get<SharedUserProfileResponse>('/shared/user/profile', {
-          // Authorization header is attached by `setupAxiosAuthInterceptor` (endpoint-specific).
           headers: undefined,
         })
         return res.data
@@ -48,8 +51,9 @@ export const useSharedUserProfile = () => {
   })
 
   useEffect(() => {
+    console.log('query.data useSharedUserProfile',query.data)
     if (query.data) {
-      dispatch(setSharedProfile(query.data.data ?? null))
+      dispatch(setSharedProfile(mapToReduxSharedUserProfileData(query.data.data ?? null)))
     }
   }, [query.data, dispatch])
 
@@ -61,4 +65,3 @@ export const useSharedUserProfile = () => {
 
   return query
 }
-
