@@ -1,7 +1,7 @@
 import type { AxiosResponse } from 'axios';
 import type { NextAuthOptions, Session } from 'next-auth';
 import type { JWT } from 'next-auth/jwt';
-import type { AuthResponse, JwtPayload } from '../types/auth/type';
+import type { AuthResponse, JwtPayload, RefreshTokenResponse } from '../types/auth/type';
 import axios from 'axios';
 import CredentialsProvider from 'next-auth/providers/credentials';
 import { Env } from './Env';
@@ -108,7 +108,7 @@ async function loginWithCredentials(email: string, password: string, device2: st
 async function refreshAccessToken(token: JWT): Promise<JWT> {
   try {
     console.log('refreshAccessToken',REFRESH_TOKEN_URL, token?.refreshToken)
-    const response: AxiosResponse<AuthResponse> = await axios.post(
+    const response: AxiosResponse<RefreshTokenResponse> = await axios.post(
       REFRESH_TOKEN_URL,
       {},
       {
@@ -127,21 +127,21 @@ async function refreshAccessToken(token: JWT): Promise<JWT> {
       throw new Error('Failed to refresh token');
     }
 
-    const payload = decodeJwtPayload(refreshedTokens.data.tokens.accessToken);
+    const payload = decodeJwtPayload(refreshedTokens.data.accessToken);
     const userId = payload?.sub;
     if (!userId) throw new Error('Failed to decode refresh token payload');
 
     return {
       ...token,
       id: userId,
-      accessToken: refreshedTokens.data.tokens.accessToken,
-      accessTokenExpiry: Date.now() + Math.round(Number(refreshedTokens.data.tokens.expiresIn) * 1000),
-      refreshToken: refreshedTokens.data.tokens.refreshToken || token.refreshToken,
+      accessToken: refreshedTokens.data.accessToken,
+      accessTokenExpiry: Date.now() + Math.round(Number(refreshedTokens.data.expiresIn) * 1000),
+      refreshToken: refreshedTokens.data.refreshToken || token.refreshToken,
       user: {
         id: userId,
-        accessToken: refreshedTokens.data.tokens.accessToken,
-        refreshToken: refreshedTokens.data.tokens.refreshToken || token.refreshToken,
-        accessTokenExpiry: refreshedTokens.data.tokens.expiresIn,
+        accessToken: refreshedTokens.data.accessToken,
+        refreshToken: refreshedTokens.data.refreshToken || token.refreshToken,
+        accessTokenExpiry: refreshedTokens.data.expiresIn,
       },
     };
   } catch (error) {

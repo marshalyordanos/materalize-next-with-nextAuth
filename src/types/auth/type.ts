@@ -20,6 +20,12 @@ export type AuthResponse = {
   data: AuthData
 }
 
+export type RefreshTokenResponse = {
+  statusCode: number
+  message: string
+  metadata: Metadata
+  data: AuthTokens
+}
 // Payload inside accessToken JWT
 export type JwtPayload = {
   sub: string

@@ -213,11 +213,11 @@ export function setupAxiosAuthInterceptor(api: AxiosInstance) {
         const refreshMessage = String(refreshData?.message ?? '');
         const refreshStatusCode = Number(refreshData?.statusCode ?? 0);
         const refreshSessionMissing =
-        refreshStatus===404 ||
+        
           refreshStatus === 401 ||
           refreshStatusCode === 5070 ||
           refreshMessage.includes("couldn't find the session");
-
+// refreshStatus===404 ||
         console.log('refreshSessionMissing',refreshStatus,refreshSessionMissing)
         processQueue(err, null);
         isRefreshing = false;
