@@ -18,86 +18,73 @@ import Divider from '@mui/material/Divider'
 import { useForm, Controller } from 'react-hook-form'
 
 // Types Imports
-import type { UsersType } from '@/types/apps/userTypes'
+import { useCreateUser } from '@/api-request/user/useUsers'
+import { useCountriesList } from '@/api-request/country/useCountries'
+import { useRoles } from '@/api-request/roles/useRoles'
 
 type Props = {
   open: boolean
   handleClose: () => void
-  userData?: UsersType[]
-  setData: (data: UsersType[]) => void
+  userData?: any[]
+  setData: (data: any[]) => void
 }
 
-type FormValidateType = {
-  fullName: string
-  username: string
+// The user creation payload: { email, roleId, name, countryId }
+type AddUserFormType = {
+  name: string
   email: string
-  role: string
-  plan: string
-  status: string
-}
-
-type FormNonValidateType = {
-  company: string
-  country: string
-  contact: string
-}
-
-// Vars
-const initialData = {
-  company: '',
-  country: '',
-  contact: ''
+  roleId: string
+  countryId: string
 }
 
 const AddUserDrawer = (props: Props) => {
   // Props
-  const { open, handleClose, userData, setData } = props
-
-  // States
-  const [formData, setFormData] = useState<FormNonValidateType>(initialData)
-
+  const { open, handleClose } = props
+  const createUserMut = useCreateUser()
+  const { data: countriesData, isLoading: isCountriesLoading } = useCountriesList({ page: 1, perPage: 100 })
+  const { data: rolesData, isLoading: isRolesLoading } = useRoles()
   // Hooks
   const {
     control,
     reset: resetForm,
     handleSubmit,
     formState: { errors }
-  } = useForm<FormValidateType>({
+  } = useForm<AddUserFormType>({
     defaultValues: {
-      fullName: '',
-      username: '',
+      name: '',
       email: '',
-      role: '',
-      plan: '',
-      status: ''
+      roleId: '',
+      countryId: ''
     }
   })
 
-  const onSubmit = (data: FormValidateType) => {
-    const newUser: UsersType = {
-      id: (userData?.length && userData?.length + 1) || 1,
-      avatar: `/images/avatars/${Math.floor(Math.random() * 8) + 1}.png`,
-      fullName: data.fullName,
-      username: data.username,
-      email: data.email,
-      role: data.role,
-      currentPlan: data.plan,
-      status: data.status,
-      company: formData.company,
-      country: formData.country,
-      contact: formData.contact
-    }
+  // Derive roles from API
+  const roleOptions =
+    rolesData && Array.isArray(rolesData.data)
+      ? rolesData.data.map((role: any) => ({
+          id: role.id,
+          label: role.name
+        }))
+      : []
 
-    setData([...(userData ?? []), newUser])
+  const onSubmit = (data: AddUserFormType) => {
+    // Here our data matches the API spec:
+    // { email, roleId, name, countryId }
+    createUserMut.mutate(data)
     handleClose()
-    setFormData(initialData)
-    resetForm({ fullName: '', username: '', email: '', role: '', plan: '', status: '' })
+    resetForm()
   }
 
   const handleReset = () => {
     handleClose()
-    setFormData(initialData)
+    resetForm()
   }
+
+  // Get country loading/errors
+  const countryList: { id: string; name: string }[] =
+    countriesData && Array.isArray(countriesData.data)
+      ? countriesData.data.map((c: any) => ({ id: c.id, name: c.name }))
+      : []
 
   return (
     <Drawer
@@ -116,9 +103,10 @@ const AddUserDrawer = (props: Props) => {
       </div>
       <Divider />
       <div className='p-5'>
-        <form onSubmit={handleSubmit(data => onSubmit(data))} className='flex flex-col gap-5'>
+        <form onSubmit={handleSubmit(onSubmit)} className='flex flex-col gap-5'>
+          {/* Name */}
           <Controller
-            name='fullName'
+            name='name'
             control={control}
             rules={{ required: true }}
             render={({ field }) => (
@@ -127,24 +115,12 @@ const AddUserDrawer = (props: Props) => {
                 fullWidth
                 label='Full Name'
                 placeholder='John Doe'
-                {...(errors.fullName && { error: true, helperText: 'This field is required.' })}
+                error={!!errors.name}
+                helperText={errors.name && 'This field is required.'}
               />
             )}
           />
-          <Controller
-            name='username'
-            control={control}
-            rules={{ required: true }}
-            render={({ field }) => (
-              <TextField
-                {...field}
-                fullWidth
-                label='Username'
-                placeholder='johndoe'
-                {...(errors.username && { error: true, helperText: 'This field is required.' })}
-              />
-            )}
-          />
+          {/* Email */}
           <Controller
             name='email'
             control={control}
@@ -156,98 +132,72 @@ const AddUserDrawer = (props: Props) => {
                 type='email'
                 label='Email'
                 placeholder='johndoe@gmail.com'
-                {...(errors.email && { error: true, helperText: 'This field is required.' })}
+                error={!!errors.email}
+                helperText={errors.email && 'This field is required.'}
               />
             )}
           />
-          <FormControl fullWidth>
-            <InputLabel id='country' error={Boolean(errors.role)}>
-              Select Role
-            </InputLabel>
+          {/* Role */}
+          <FormControl fullWidth error={!!errors.roleId} disabled={isRolesLoading}>
+            <InputLabel id='role-select-label'>Select Role</InputLabel>
             <Controller
-              name='role'
+              name='roleId'
               control={control}
               rules={{ required: true }}
               render={({ field }) => (
-                <Select label='Select Role' {...field} error={Boolean(errors.role)}>
-                  <MenuItem value='admin'>Admin</MenuItem>
-                  <MenuItem value='author'>Author</MenuItem>
-                  <MenuItem value='editor'>Editor</MenuItem>
-                  <MenuItem value='maintainer'>Maintainer</MenuItem>
-                  <MenuItem value='subscriber'>Subscriber</MenuItem>
+                <Select
+                  {...field}
+                  labelId='role-select-label'
+                  label='Select Role'
+                >
+                  {isRolesLoading && (
+                    <MenuItem value="" disabled>
+                      Loading roles...
+                    </MenuItem>
+                  )}
+                  {!isRolesLoading && roleOptions.length === 0 && (
+                    <MenuItem value="" disabled>
+                      No roles found
+                    </MenuItem>
+                  )}
+                  {roleOptions.map(role => (
+                    <MenuItem key={role.id} value={role.id}>
+                      {role.label}
+                    </MenuItem>
+                  ))}
                 </Select>
               )}
             />
-            {errors.role && <FormHelperText error>This field is required.</FormHelperText>}
+            {errors.roleId && <FormHelperText>This field is required.</FormHelperText>}
           </FormControl>
-          <FormControl fullWidth>
-            <InputLabel id='country' error={Boolean(errors.plan)}>
-              Select Plan
-            </InputLabel>
+          {/* Country */}
+          <FormControl fullWidth error={!!errors.countryId} disabled={isCountriesLoading}>
+            <InputLabel id='country-select-label'>Select Country</InputLabel>
             <Controller
-              name='plan'
+              name='countryId'
               control={control}
               rules={{ required: true }}
               render={({ field }) => (
-                <Select label='Select Plan' {...field} error={Boolean(errors.plan)}>
-                  <MenuItem value='basic'>Basic</MenuItem>
-                  <MenuItem value='company'>Company</MenuItem>
-                  <MenuItem value='enterprise'>Enterprise</MenuItem>
-                  <MenuItem value='team'>Team</MenuItem>
+                <Select
+                  {...field}
+                  labelId='country-select-label'
+                  label='Select Country'
+                >
+                  {countryList.length === 0 && (
+                    <MenuItem value="" disabled>
+                      {isCountriesLoading ? 'Loading...' : 'No countries found'}
+                    </MenuItem>
+                  )}
+                  {countryList.map(country => (
+                    <MenuItem key={country.id} value={country.id}>
+                      {country.name}
+                    </MenuItem>
+                  ))}
                 </Select>
               )}
             />
-            {errors.plan && <FormHelperText error>This field is required.</FormHelperText>}
+            {errors.countryId && <FormHelperText>This field is required.</FormHelperText>}
           </FormControl>
-          <FormControl fullWidth>
-            <InputLabel id='country' error={Boolean(errors.status)}>
-              Select Status
-            </InputLabel>
-            <Controller
-              name='status'
-              control={control}
-              rules={{ required: true }}
-              render={({ field }) => (
-                <Select label='Select Status' {...field} error={Boolean(errors.status)}>
-                  <MenuItem value='pending'>Pending</MenuItem>
-                  <MenuItem value='active'>Active</MenuItem>
-                  <MenuItem value='inactive'>Inactive</MenuItem>
-                </Select>
-              )}
-            />
-            {errors.status && <FormHelperText error>This field is required.</FormHelperText>}
-          </FormControl>
-          <TextField
-            label='Company'
-            fullWidth
-            placeholder='Company PVT LTD'
-            value={formData.company}
-            onChange={e => setFormData({ ...formData, company: e.target.value })}
-          />
-          <FormControl fullWidth>
-            <InputLabel id='country'>Select Country</InputLabel>
-            <Select
-              fullWidth
-              id='country'
-              value={formData.country}
-              onChange={e => setFormData({ ...formData, country: e.target.value })}
-              label='Select Country'
-              labelId='country'
-            >
-              <MenuItem value='India'>India</MenuItem>
-              <MenuItem value='USA'>USA</MenuItem>
-              <MenuItem value='Australia'>Australia</MenuItem>
-              <MenuItem value='Germany'>Germany</MenuItem>
-            </Select>
-          </FormControl>
-          <TextField
-            label='Contact'
-            type='number'
-            fullWidth
-            placeholder='(397) 294-5153'
-            value={formData.contact}
-            onChange={e => setFormData({ ...formData, contact: e.target.value })}
-          />
           <div className='flex items-center gap-4'>
             <Button variant='contained' type='submit'>
               Submit

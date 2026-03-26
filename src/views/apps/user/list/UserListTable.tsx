@@ -5,7 +5,7 @@ import { useEffect, useState, useMemo } from 'react'
 
 // Next Imports
 import Link from 'next/link'
-import { useParams } from 'next/navigation'
+import { useParams, useRouter } from 'next/navigation'
 
 // MUI Imports
 import Card from '@mui/material/Card'
@@ -41,7 +41,6 @@ import type { RankingInfo } from '@tanstack/match-sorter-utils'
 
 // Type Imports
 import type { ThemeColor } from '@core/types'
-import type { UsersType } from '@/types/apps/userTypes'
 import type { Locale } from '@configs/i18n'
 
 // Component Imports
@@ -56,6 +55,8 @@ import { getLocalizedUrl } from '@/utils/i18n'
 
 // Style Imports
 import tableStyles from '@core/styles/table.module.css'
+import { useUpdateUserStatus, useUsersList } from '@/api-request/user/useUsers'
+import { UserType } from '@/types/user'
 
 declare module '@tanstack/table-core' {
   interface FilterFns {
@@ -66,8 +67,16 @@ declare module '@tanstack/table-core' {
   }
 }
 
-type UsersTypeWithAction = UsersType & {
-  action?: string
+// You might want to adjust this to match your actual schema if needed.
+type UserApiType = {
+  id: string
+  name: string
+  username: string
+  email: string
+  status: string
+  photo: string | null
+  role: { name: string; type: string }
+  [key: string]: any
 }
 
 type UserRoleType = {
@@ -82,15 +91,10 @@ type UserStatusType = {
 const Icon = styled('i')({})
 
 const fuzzyFilter: FilterFn<any> = (row, columnId, value, addMeta) => {
-  // Rank the item
   const itemRank = rankItem(row.getValue(columnId), value)
-
-  // Store the itemRank info
   addMeta({
     itemRank
   })
-
-  // Return if the item should be filtered in/out
   return itemRank.passed
 }
 
@@ -104,7 +108,6 @@ const DebouncedInput = ({
   onChange: (value: string | number) => void
   debounce?: number
 } & Omit<TextFieldProps, 'onChange'>) => {
-  // States
   const [value, setValue] = useState(initialValue)
 
   useEffect(() => {
@@ -125,11 +128,12 @@ const DebouncedInput = ({
 
 // Vars
 const userRoleObj: UserRoleType = {
-  admin: { icon: 'ri-vip-crown-line', color: 'error' },
-  author: { icon: 'ri-computer-line', color: 'warning' },
-  editor: { icon: 'ri-edit-box-line', color: 'info' },
-  maintainer: { icon: 'ri-pie-chart-2-line', color: 'success' },
-  subscriber: { icon: 'ri-user-3-line', color: 'primary' }
+  superadmin: { icon: 'ri-vip-crown-line', color: 'error' },
+  admin: { icon: 'ri-shield-user-line', color: 'warning' },
+  user: { icon: 'ri-user-3-line', color: 'primary' },
+  iataagent: { icon: 'ri-building-line', color: 'info' },
+  corporateuser: { icon: 'ri-suitcase-line', color: 'secondary' },
+  salesagent: { icon: 'ri-team-line', color: 'success' }
 }
 
 const userStatusObj: UserStatusType = {
@@ -139,20 +143,62 @@ const userStatusObj: UserStatusType = {
 }
 
 // Column Definitions
-const columnHelper = createColumnHelper<UsersTypeWithAction>()
+const columnHelper = createColumnHelper<UserApiType>()
 
-const UserListTable = ({ tableData }: { tableData?: UsersType[] }) => {
+const UserListTable = () => {
   // States
   const [addUserOpen, setAddUserOpen] = useState(false)
   const [rowSelection, setRowSelection] = useState({})
-  const [data, setData] = useState(...[tableData])
-  const [filteredData, setFilteredData] = useState(data)
   const [globalFilter, setGlobalFilter] = useState('')
-
-  // Hooks
+  const [page, setPage] = useState(0)
+  const [rowsPerPage, setRowsPerPage] = useState(10)
+  const [filteredData, setFilteredData] = useState<UserApiType[]>([])
+  const updateUserStatusMut = useUpdateUserStatus()
+  // ADD SEARCH PARAM TO useUsersList
+  const { data: usersData, isLoading } = useUsersList({
+    page: page + 1,
+    perPage: rowsPerPage,
+    search: globalFilter || undefined
+  })
   const { lang: locale } = useParams()
+  const router = useRouter() 
 
-  const columns = useMemo<ColumnDef<UsersTypeWithAction, any>[]>(
+  // Main Table Data
+  const apiUsers: UserType[] = usersData?.data ?? []
+
+  // Remove redundant filteredData/update since now managed by server search
+  useEffect(() => {
+    setFilteredData(apiUsers)
+  }, [usersData, apiUsers])
+
+  // For AddUserDrawer and filtering: keep data reference
+  const [data, setData] = useState<UserType[]>([])
+  useEffect(() => {
+    setData(apiUsers)
+  }, [usersData, apiUsers])
+
+  // Handler for activation/deactivation
+  const handleActivateDeactivate = async (userId: string, status: string) => {
+    // useUsersList (26-35) and useUpdateUserStatus usage: updateUserStatusMut
+    // toggle between 'active' <--> 'inactive'
+    const newStatus = status === 'active' ? 'inactive' : 'active'
+    updateUserStatusMut.mutate(
+      {
+        id:userId,
+        status: newStatus
+      },
+      {
+        onSuccess: () => {
+          // refetch if necessary, or update state if needed
+          // this will be handled via useUsersList refetch automatically if invalidateQueries is set in mutation hook,
+          // otherwise you can add a local update here.
+        }
+      }
+    )
+  }
+
+  // Table columns
+  const columns = useMemo<ColumnDef<UserApiType, any>[]>(
     () => [
       {
         id: 'select',
@@ -176,14 +222,14 @@ const UserListTable = ({ tableData }: { tableData?: UsersType[] }) => {
           />
         )
       },
-      columnHelper.accessor('fullName', {
+      columnHelper.accessor('name', {
         header: 'User',
         cell: ({ row }) => (
           <div className='flex items-center gap-3'>
-            {getAvatar({ avatar: row.original.avatar, fullName: row.original.fullName })}
+            {getAvatar({ avatar: row.original.photo, fullName: row.original.name })}
             <div className='flex flex-col'>
               <Typography color='text.primary' className='font-medium'>
-                {row.original.fullName}
+                {row.original.name}
               </Typography>
               <Typography variant='body2'>{row.original.username}</Typography>
             </div>
@@ -194,27 +240,25 @@ const UserListTable = ({ tableData }: { tableData?: UsersType[] }) => {
         header: 'Email',
         cell: ({ row }) => <Typography>{row.original.email}</Typography>
       }),
-      columnHelper.accessor('role', {
+      columnHelper.accessor(row => row.role?.name || '', {
+        id: 'role',
         header: 'Role',
-        cell: ({ row }) => (
-          <div className='flex items-center gap-2'>
-            <Icon
-              className={classnames('text-[22px]', userRoleObj[row.original.role].icon)}
-              sx={{ color: `var(--mui-palette-${userRoleObj[row.original.role].color}-main)` }}
-            />
-            <Typography className='capitalize' color='text.primary'>
-              {row.original.role}
-            </Typography>
-          </div>
-        )
-      }),
-      columnHelper.accessor('currentPlan', {
-        header: 'Plan',
-        cell: ({ row }) => (
-          <Typography className='capitalize' color='text.primary'>
-            {row.original.currentPlan}
-          </Typography>
-        )
+        cell: ({ row }) => {
+          const roleName = row.original.role?.name || 'user'
+          const roleType = row.original.role?.type?.toLowerCase?.() || 'user'
+          const roleMeta = userRoleObj[roleType] || userRoleObj['user']
+          return (
+            <div className='flex items-center gap-2'>
+              <Icon
+                className={classnames('text-[22px]', roleMeta.icon)}
+                sx={{ color: `var(--mui-palette-${roleMeta.color}-main)` }}
+              />
+              <Typography className='capitalize' color='text.primary'>
+                {roleName}
+              </Typography>
+            </div>
+          )
+        }
       }),
       columnHelper.accessor('status', {
         header: 'Status',
@@ -224,23 +268,28 @@ const UserListTable = ({ tableData }: { tableData?: UsersType[] }) => {
               variant='tonal'
               label={row.original.status}
               size='small'
-              color={userStatusObj[row.original.status]}
+              color={userStatusObj[row.original.status] || 'secondary'}
               className='capitalize'
             />
           </div>
         )
       }),
-      columnHelper.accessor('action', {
+      columnHelper.display({
+        id: 'action',
         header: 'Action',
         cell: ({ row }) => (
           <div className='flex items-center gap-0.5'>
-            <IconButton size='small' onClick={() => setData(data?.filter(product => product.id !== row.original.id))}>
+            <IconButton size='small' onClick={() => setData(prev => prev?.filter(user => user.id !== row.original.id))}>
               <i className='ri-delete-bin-7-line text-textSecondary' />
             </IconButton>
-            <IconButton size='small'>
-              <Link href={getLocalizedUrl('/apps/user/view', locale as Locale)} className='flex'>
-                <i className='ri-eye-line text-textSecondary' />
-              </Link>
+            <IconButton
+              size='small'
+              onClick={() => {
+                // Go to /apps/user/list/{userId}
+                router.push(`/apps/user/list/${row.original.id}`)
+              }}
+            >
+              <i className='ri-eye-line text-textSecondary' />
             </IconButton>
             <OptionMenu
               iconClassName='text-textSecondary'
@@ -252,8 +301,27 @@ const UserListTable = ({ tableData }: { tableData?: UsersType[] }) => {
                 {
                   text: 'Edit',
                   icon: 'ri-edit-box-line'
+                },
+                {
+                  text:
+                    row.original.status === 'active'
+                      ? 'Deactivate'
+                      : 'Activate',
+                  icon:
+                    row.original.status === 'active'
+                      ? 'ri-forbid-2-line'
+                      : 'ri-checkbox-circle-line',
+                  // This is a custom prop onOptionClick for OptionMenu. If OptionMenu doesn't support it, 
+                  // you'd need to customize OptionMenu or use a workaround, see below.
+                  menuItemProps: {
+                    onClick: () =>
+                      handleActivateDeactivate(row.original.id, row.original.status)
+                  }
                 }
               ]}
+              // onOptionClick={(option: any) => {
+              //   if (option.onClick) option.onClick()
+              // }}
             />
           </div>
         ),
@@ -264,8 +332,9 @@ const UserListTable = ({ tableData }: { tableData?: UsersType[] }) => {
     [data, filteredData]
   )
 
+  // Table integration
   const table = useReactTable({
-    data: filteredData as UsersType[],
+    data: filteredData,
     columns,
     filterFns: {
       fuzzy: fuzzyFilter
@@ -276,15 +345,14 @@ const UserListTable = ({ tableData }: { tableData?: UsersType[] }) => {
     },
     initialState: {
       pagination: {
-        pageSize: 10
+        pageSize: rowsPerPage
       }
     },
-    enableRowSelection: true, //enable row selection for all rows
-    // enableRowSelection: row => row.original.age > 18, // or enable row selection conditionally per row
+    enableRowSelection: true,
     globalFilterFn: fuzzyFilter,
     onRowSelectionChange: setRowSelection,
-    getCoreRowModel: getCoreRowModel(),
     onGlobalFilterChange: setGlobalFilter,
+    getCoreRowModel: getCoreRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
     getSortedRowModel: getSortedRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
@@ -293,9 +361,9 @@ const UserListTable = ({ tableData }: { tableData?: UsersType[] }) => {
     getFacetedMinMaxValues: getFacetedMinMaxValues()
   })
 
-  const getAvatar = (params: Pick<UsersType, 'avatar' | 'fullName'>) => {
+  // Avatar helper adapted for API fields
+  const getAvatar = (params: { avatar: string | null; fullName: string }) => {
     const { avatar, fullName } = params
-
     if (avatar) {
       return <CustomAvatar src={avatar} skin='light' size={34} />
     } else {
@@ -307,11 +375,23 @@ const UserListTable = ({ tableData }: { tableData?: UsersType[] }) => {
     }
   }
 
+  // Pagination: Keep in sync with API
+  const totalCount = usersData?.metadata?.count ?? 0
+
+  // Keep paginated view in sync with controlled TablePagination
+  const handleChangePage = (_: React.MouseEvent | null, newPage: number) => {
+    setPage(newPage)
+  }
+  const handleChangeRowsPerPage = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setRowsPerPage(parseInt(event.target.value, 10))
+    setPage(0)
+  }
+
   return (
     <>
       <Card>
         <CardHeader title='Filters' className='pbe-4' />
-        <TableFilters setData={setFilteredData} tableData={data} />
+        {/* <TableFilters setData={setFilteredData} tableData={data} /> */}
         <Divider />
         <div className='flex justify-between gap-4 p-5 flex-col items-start sm:flex-row sm:items-center'>
           <Button
@@ -375,7 +455,7 @@ const UserListTable = ({ tableData }: { tableData?: UsersType[] }) => {
               <tbody>
                 {table
                   .getRowModel()
-                  .rows.slice(0, table.getState().pagination.pageSize)
+                  .rows
                   .map(row => {
                     return (
                       <tr key={row.id} className={classnames({ selected: row.getIsSelected() })}>
@@ -393,23 +473,21 @@ const UserListTable = ({ tableData }: { tableData?: UsersType[] }) => {
           rowsPerPageOptions={[10, 25, 50]}
           component='div'
           className='border-bs'
-          count={table.getFilteredRowModel().rows.length}
-          rowsPerPage={table.getState().pagination.pageSize}
-          page={table.getState().pagination.pageIndex}
+          count={totalCount}
+          rowsPerPage={rowsPerPage}
+          page={page}
           SelectProps={{
             inputProps: { 'aria-label': 'rows per page' }
           }}
-          onPageChange={(_, page) => {
-            table.setPageIndex(page)
-          }}
-          onRowsPerPageChange={e => table.setPageSize(Number(e.target.value))}
+          onPageChange={handleChangePage}
+          onRowsPerPageChange={handleChangeRowsPerPage}
         />
       </Card>
       <AddUserDrawer
         open={addUserOpen}
         handleClose={() => setAddUserOpen(!addUserOpen)}
         userData={data}
-        setData={setData}
+        setData={()=>{}}
       />
     </>
   )

@@ -24,3 +24,18 @@
     repoVersion: string;
     pagination: Pagination;
   }
+
+  export interface ListParamsType {
+  
+  
+    roleId?: string;
+  
+    countryId?: string;
+  
+    status?: string;
+  
+    perPage?: number;
+  
+    page?: number;
+    search?: string;
+  }
