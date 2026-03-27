@@ -51,7 +51,7 @@ import { Env } from '@/libs/Env';
 
 let isRefreshing = false;
 let failedQueue: any[] = [];
-const REFRESH_TOKEN_URL = `${Env.NEXT_PUBLIC_NEST_API_URL}/shared/auth/refresh`;
+const REFRESH_TOKEN_URL = `${Env.NEXT_PUBLIC_NEST_API_URL}/shared/user/refresh`;
 let currentAccessToken: string | null = null;
 let currentRefreshToken: string | null = null;
 let sessionLoaded = false;

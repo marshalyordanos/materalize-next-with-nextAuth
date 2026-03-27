@@ -82,15 +82,15 @@ const VerticalMenu = ({ dictionary, scrollMenu }: Props) => {
         menuSectionStyles={menuSectionStyles(verticalNavOptions, theme)}
       >
         <SubMenu
-          label={dictionary['navigation'].dashboards}
+          label={dictionary['navigation'].Insights}
           icon={<i className='ri-home-smile-line' />}
           suffix={<Chip label='5' size='small' color='error' />}
         >
-          <MenuItem href={`/${locale}/dashboards/crm`}>{dictionary['navigation'].crm}</MenuItem>
-          <MenuItem href={`/${locale}/dashboards/analytics`}>{dictionary['navigation'].analytics}</MenuItem>
-          <MenuItem href={`/${locale}/dashboards/ecommerce`}>{dictionary['navigation'].eCommerce}</MenuItem>
+          <MenuItem href={`/${locale}/dashboards/crm`}>{dictionary['navigation'].Overview}</MenuItem>
+          <MenuItem href={`/${locale}/dashboards/analytics`}>{dictionary['navigation'].Customers}</MenuItem>
+          <MenuItem href={`/${locale}/dashboards/ecommerce`}>{dictionary['navigation'].Financial}</MenuItem>
           <MenuItem href={`/${locale}/dashboards/academy`}>{dictionary['navigation'].academy}</MenuItem>
-          <MenuItem href={`/${locale}/dashboards/logistics`}>{dictionary['navigation'].logistics}</MenuItem>
+          <MenuItem href={`/${locale}/dashboards/logistics`}>{dictionary['navigation'].Operations}</MenuItem>
         </SubMenu>
         <SubMenu label={dictionary['navigation'].frontPages} icon={<i className='ri-file-copy-line' />}>
           <MenuItem href='/front-pages/landing-page' target='_blank'>
@@ -110,40 +110,56 @@ const VerticalMenu = ({ dictionary, scrollMenu }: Props) => {
           </MenuItem>
         </SubMenu>
         <MenuSection label={dictionary['navigation'].appsPages}>
-          <SubMenu label={dictionary['navigation'].eCommerce} icon={<i className='ri-shopping-bag-3-line' />}>
-            <MenuItem href={`/${locale}/apps/ecommerce/dashboard`}>{dictionary['navigation'].dashboard}</MenuItem>
+          <SubMenu label={dictionary['navigation'].Reservations} icon={<i className='ri-ticket-line' />}>
+            <MenuItem href={`/${locale}/apps/reservations/dashboard`}>{dictionary['navigation'].dashboard}</MenuItem>
+            <MenuItem href={`/${locale}/apps/reservations/reservations`}>{dictionary['navigation'].Reservations}</MenuItem>
+            <MenuItem href={`/${locale}/apps/reservations/ticketing-queue`}>{dictionary['navigation'].Ticketing_Queue}</MenuItem>
+            <MenuItem href={`/${locale}/apps/reservations/cancellations-refunds`}>{dictionary['navigation'].Cancellations_and_Refunds}</MenuItem>
+            <MenuItem href={`/${locale}/apps/reservations/failed-transactions`}>{dictionary['navigation'].Failed_Transactions}</MenuItem>
+
             <SubMenu label={dictionary['navigation'].products}>
-              <MenuItem href={`/${locale}/apps/ecommerce/products/list`}>{dictionary['navigation'].list}</MenuItem>
-              <MenuItem href={`/${locale}/apps/ecommerce/products/add`}>{dictionary['navigation'].add}</MenuItem>
-              <MenuItem href={`/${locale}/apps/ecommerce/products/category`}>
+              <MenuItem href={`/${locale}/apps/reservations/products/list`}>{dictionary['navigation'].list}</MenuItem>
+              <MenuItem href={`/${locale}/apps/reservations/products/add`}>{dictionary['navigation'].add}</MenuItem>
+              <MenuItem href={`/${locale}/apps/reservations/products/category`}>
                 {dictionary['navigation'].category}
               </MenuItem>
             </SubMenu>
             <SubMenu label={dictionary['navigation'].orders}>
-              <MenuItem href={`/${locale}/apps/ecommerce/orders/list`}>{dictionary['navigation'].list}</MenuItem>
+              <MenuItem href={`/${locale}/apps/reservations/orders/list`}>{dictionary['navigation'].list}</MenuItem>
               <MenuItem
-                href={`/${locale}/apps/ecommerce/orders/details/5434`}
+                href={`/${locale}/apps/reservations/orders/details/5434`}
                 exactMatch={false}
-                activeUrl='/apps/ecommerce/orders/details'
+                activeUrl='/apps/reservations/orders/details'
               >
                 {dictionary['navigation'].details}
               </MenuItem>
             </SubMenu>
             <SubMenu label={dictionary['navigation'].customers}>
-              <MenuItem href={`/${locale}/apps/ecommerce/customers/list`}>{dictionary['navigation'].list}</MenuItem>
+              <MenuItem href={`/${locale}/apps/reservations/customers/list`}>{dictionary['navigation'].list}</MenuItem>
               <MenuItem
-                href={`/${locale}/apps/ecommerce/customers/details/879861`}
+                href={`/${locale}/apps/reservations/customers/details/879861`}
                 exactMatch={false}
-                activeUrl='/apps/ecommerce/customers/details'
+                activeUrl='/apps/reservations/customers/details'
               >
                 {dictionary['navigation'].details}
               </MenuItem>
             </SubMenu>
-            <MenuItem href={`/${locale}/apps/ecommerce/manage-reviews`}>
+            <MenuItem href={`/${locale}/apps/reservations/manage-reviews`}>
               {dictionary['navigation'].manageReviews}
             </MenuItem>
-            <MenuItem href={`/${locale}/apps/ecommerce/referrals`}>{dictionary['navigation'].referrals}</MenuItem>
-            <MenuItem href={`/${locale}/apps/ecommerce/settings`}>{dictionary['navigation'].settings}</MenuItem>
+            <MenuItem href={`/${locale}/apps/reservations/referrals`}>{dictionary['navigation'].referrals}</MenuItem>
+            <MenuItem href={`/${locale}/apps/reservations/settings`}>{dictionary['navigation'].settings}</MenuItem>
+          </SubMenu>
+          <SubMenu label={dictionary['navigation'].crm} icon={<i className='ri-user-line' />}>
+          <MenuItem href={`/${locale}/apps/crm/passengers`}>{dictionary['navigation'].customers}</MenuItem>
+          <MenuItem href={`/${locale}/apps/crm/feedbacks`}>{dictionary['navigation'].feedbacks}</MenuItem>
+          </SubMenu>
+
+          <SubMenu label={dictionary['navigation'].flight} icon={<i className='ri-plane-line' />}>
+            <MenuItem href={`/${locale}/apps/flight/airports-cities`}>{dictionary['navigation'].Airports_Cities}</MenuItem>
+            <MenuItem href={`/${locale}/apps/flight/route-management`}>{dictionary['navigation'].Route_Management}</MenuItem>
+            <MenuItem href={`/${locale}/apps/flight/dashboard`}>{dictionary['navigation'].dashboard}</MenuItem>
+            <MenuItem href={`/${locale}/apps/flight/fleet`}>{dictionary['navigation'].fleet}</MenuItem>
           </SubMenu>
           <SubMenu label={dictionary['navigation'].academy} icon={<i className='ri-graduation-cap-line' />}>
             <MenuItem href={`/${locale}/apps/academy/dashboard`}>{dictionary['navigation'].dashboard}</MenuItem>
@@ -152,10 +168,8 @@ const VerticalMenu = ({ dictionary, scrollMenu }: Props) => {
               {dictionary['navigation'].courseDetails}
             </MenuItem>
           </SubMenu>
-          <SubMenu label={dictionary['navigation'].logistics} icon={<i className='ri-car-line' />}>
-            <MenuItem href={`/${locale}/apps/logistics/dashboard`}>{dictionary['navigation'].dashboard}</MenuItem>
-            <MenuItem href={`/${locale}/apps/logistics/fleet`}>{dictionary['navigation'].fleet}</MenuItem>
-          </SubMenu>
+
+        
           <MenuItem
             href={`/${locale}/apps/email`}
             icon={<i className='ri-mail-open-line' />}
@@ -296,6 +310,8 @@ const VerticalMenu = ({ dictionary, scrollMenu }: Props) => {
             <MenuItem href={`/${locale}/pages/widget-examples/actions`}>{dictionary['navigation'].actions}</MenuItem>
           </SubMenu>
         </MenuSection>
+
+
         <MenuSection label={dictionary['navigation'].formsAndTables}>
           <MenuItem href={`/${locale}/forms/form-layouts`} icon={<i className='ri-layout-4-line' />}>
             {dictionary['navigation'].formLayouts}
