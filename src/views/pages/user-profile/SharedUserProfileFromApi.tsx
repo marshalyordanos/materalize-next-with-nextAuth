@@ -31,7 +31,7 @@ export default function SharedUserProfileFromApi() {
     )
   }
 
-  const profile = sharedProfile ?? data?.data ?? null
+  const profile :any= sharedProfile ?? data?.data ?? null
   if (!profile) return null
 
   return (
