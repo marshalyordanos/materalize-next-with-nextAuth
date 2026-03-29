@@ -86,10 +86,10 @@ const VerticalMenu = ({ dictionary, scrollMenu }: Props) => {
           icon={<i className='ri-home-smile-line' />}
           suffix={<Chip label='5' size='small' color='error' />}
         >
-          <MenuItem href={`/${locale}/dashboards/overview`}>{dictionary['navigation'].Overview}</MenuItem>
-          <MenuItem href={`/${locale}/dashboards/operations`}>{dictionary['navigation'].Operations}</MenuItem>
-          <MenuItem href={`/${locale}/dashboards/financial`}>{dictionary['navigation'].Financial}</MenuItem>
-          <MenuItem href={`/${locale}/dashboards/customers`}>{dictionary['navigation'].Customers}</MenuItem>
+          <MenuItem href={`/${locale}/insights/overview`}>{dictionary['navigation'].Overview}</MenuItem>
+          <MenuItem href={`/${locale}/insights/operations`}>{dictionary['navigation'].Operations}</MenuItem>
+          <MenuItem href={`/${locale}/insights/financial`}>{dictionary['navigation'].Financial}</MenuItem>
+          <MenuItem href={`/${locale}/insights/customers`}>{dictionary['navigation'].Customers}</MenuItem>
           {/* <MenuItem href={`/${locale}/dashboards/academy`}>{dictionary['navigation'].academy}</MenuItem> */}
         </SubMenu>
 
