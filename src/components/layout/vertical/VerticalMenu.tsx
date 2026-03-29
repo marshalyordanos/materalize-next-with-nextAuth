@@ -409,7 +409,8 @@ const VerticalMenu = ({ dictionary, scrollMenu }: Props) => {
   <MenuItem href={`/${locale}/system/audit/health/overview`}>{dictionary['navigation'].Overview}</MenuItem>
   <MenuItem href={`/${locale}/system/audit/activity/logs`}>{dictionary['navigation'].activity_logs}</MenuItem>
   </SubMenu>
-</MenuSection>
+</MenuSection> 
+{/*  Misc */}
 
         {/* <MenuSection label={dictionary['navigation'].formsAndTables}>
           <MenuItem href={`/${locale}/forms/form-layouts`} icon={<i className='ri-layout-4-line' />}>
