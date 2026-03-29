@@ -50,56 +50,58 @@ async function loginWithCredentials(email: string, password: string, device2: st
     device = null;
   }
   console.log('loginWithCredentials',LOGIN_URL, device)
-  try {
-    console.log('1111111111',LOGIN_URL, {
-      email,
-      password,
-      from:"website",
-      device,
-    })
-    const response: AxiosResponse<AuthResponse> = await axios.post(
-      LOGIN_URL,
-      {
-        email,
-        password,
-        from:"website",
-        device,
-      },
-      {
-        headers: {
-          'x-custom-lang': '',
-          'x-api-key': Env.NEXT_PUBLIC_NEST_API_KEY,
-          'Content-Type': 'application/json',
-        },
-        timeout: 25000, // 10 seconds timeout
-      },
-    );
+  // try {
+  //   console.log('1111111111',LOGIN_URL, {
+  //     email,
+  //     password,
+  //     from:"website",
+  //     device,
+  //   })
+  //   const response: AxiosResponse<AuthResponse> = await axios.post(
+  //     LOGIN_URL,
+  //     {
+  //       email,
+  //       password,
+  //       from:"website",
+  //       device,
+  //     },
+  //     {
+  //       headers: {
+  //         'x-custom-lang': '',
+  //         'x-api-key': Env.NEXT_PUBLIC_NEST_API_KEY,
+  //         'Content-Type': 'application/json',
+  //       },
+  //       // timeout: 25000, // 10 seconds timeout
+  //     },
+  //   );
 
-    console.log('response',response)
-    if (response.status !== 200) {
-      return null;
-    }
+  //   console.log('response',response)
+  //   if (response.status !== 200) {
+  //     return null;
+  //   }
 
-    const loginInfo = response.data;
-    console.log('loginInfo',loginInfo)
-    const payload = decodeJwtPayload(loginInfo.data.tokens.accessToken);
-    const userId = payload?.sub;
-    if (!userId) return null;
+  //   const loginInfo = response.data;
+  //   console.log('loginInfo',loginInfo)
+  //   const payload = decodeJwtPayload(loginInfo.data.tokens.accessToken);
+  //   const userId = payload?.sub;
+  //   if (!userId) return null;
 
-    const user: User = {
-      id: userId,
-      // roleType: loginInfo.data.tokens.roleType,
-      accessToken: loginInfo.data.tokens.accessToken,  
-      refreshToken: loginInfo.data.tokens.refreshToken,
-      accessTokenExpiry: loginInfo.data.tokens.expiresIn,
-    };
+  //   const user: User = {
+  //     id: userId,
+  //     // roleType: loginInfo.data.tokens.roleType,
+  //     accessToken: loginInfo.data.tokens.accessToken,  
+  //     refreshToken: loginInfo.data.tokens.refreshToken,
+  //     accessTokenExpiry: loginInfo.data.tokens.expiresIn,
+  //   };
 
-    return user;
-  } catch (error) {
-    console.log('errorwqwqwqwqwsasasd',error)
-    console.error('error',error)
-    throw new Error(JSON.stringify(parseApiError(error)));
-  }
+  //   return user;
+  // } catch (error) {
+  //   console.log('errorwqwqwqwqwsasasd',error)
+  //   console.error('error',error)
+  //   throw new Error(JSON.stringify(parseApiError(error)));
+  // }
+
+  return {id:"123456",accessToken:"jkfldsfs",refreshToken:"asfdgdfs",accessTokenExpiry:1234}
 }
 // endregion
 

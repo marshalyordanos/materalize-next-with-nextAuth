@@ -1,4 +1,4 @@
-import EcommerceDashboard from '../../apps/reservations/dashboard/page'
+import EcommerceDashboard from '../../apps/reservations/overview/page'
 
 const DashboardECommerce = () => {
   return <EcommerceDashboard />
