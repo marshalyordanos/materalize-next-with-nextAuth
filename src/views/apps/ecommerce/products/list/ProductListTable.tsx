@@ -180,15 +180,23 @@ const ProductListTable = ({ productData }: { productData?: ProductType[] }) => {
       columnHelper.accessor('productName', {
         header: 'Product',
         cell: ({ row }) => (
-          <div className='flex items-center gap-3'>
+          <Link
+            href={`/apps/reservations/bookings/5434`}
+            style={{ textDecoration: 'none' }}
+            className='flex items-center gap-3 group'
+          >
             <img src={row.original.image} width={38} height={38} className='rounded-md bg-actionHover' />
             <div className='flex flex-col'>
-              <Typography className='font-medium' color='text.primary'>
+              <Typography
+                className='font-medium group-hover:underline'
+                color='primary'
+                sx={{ cursor: 'pointer' }}
+              >
                 {row.original.productName}
               </Typography>
               <Typography variant='body2'>{row.original.productBrand}</Typography>
             </div>
-          </div>
+          </Link>
         )
       }),
       columnHelper.accessor('category', {
@@ -313,7 +321,7 @@ const ProductListTable = ({ productData }: { productData?: ProductType[] }) => {
             <Button
               variant='contained'
               component={Link}
-              href={getLocalizedUrl('/apps/ecommerce/products/add', locale as Locale)}
+              href={getLocalizedUrl('/b2b/non-iata/requests/add', locale as Locale)}
               startIcon={<i className='ri-add-line' />}
               className='max-sm:is-full is-auto'
             >

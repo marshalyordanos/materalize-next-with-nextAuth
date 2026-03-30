@@ -127,7 +127,7 @@ const Courses = (props: Props) => {
               <Grid size={{ xs: 12, sm: 6, md: 4 }} key={index}>
                 <div className='border rounded-lg bs-full'>
                   <div className='pli-2 pbs-2'>
-                    <Link href={getLocalizedUrl('/apps/academy/course-details', locale as Locale)} className='flex'>
+                    <Link href={getLocalizedUrl('/apps/academy/agents/view', locale as Locale)} className='flex'>
                       <img src={item.tutorImg} alt={item.courseTitle} className='is-full' />
                     </Link>
                   </div>
@@ -144,7 +144,7 @@ const Courses = (props: Props) => {
                       <Typography
                         variant='h5'
                         component={Link}
-                        href={getLocalizedUrl('/apps/academy/course-details', locale as Locale)}
+                        href={getLocalizedUrl('/apps/academy/agents/view', locale as Locale)}
                         className='hover:text-primary'
                       >
                         {item.courseTitle}
@@ -175,7 +175,7 @@ const Courses = (props: Props) => {
                         variant='outlined'
                         startIcon={<i className='ri-refresh-line' />}
                         component={Link}
-                        href={getLocalizedUrl('/apps/academy/course-details', locale as Locale)}
+                        href={getLocalizedUrl('/apps/academy/agents/view', locale as Locale)}
                       >
                         Start Over
                       </Button>
@@ -199,7 +199,7 @@ const Courses = (props: Props) => {
                             <DirectionalIcon ltrIconClass='ri-arrow-right-line' rtlIconClass='ri-arrow-left-line' />
                           }
                           component={Link}
-                          href={getLocalizedUrl('/apps/academy/course-details', locale as Locale)}
+                          href={getLocalizedUrl('/b2b/non-iata/agents/view', locale as Locale)}
                           className='is-auto flex-auto'
                         >
                           Continue

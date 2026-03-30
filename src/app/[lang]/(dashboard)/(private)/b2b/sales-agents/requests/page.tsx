@@ -2,11 +2,13 @@
 import Grid from '@mui/material/Grid'
 
 // Component Imports
-import ProductListTable from '@views/apps/ecommerce/products/list/ProductListTable'
-import ProductCard from '@views/apps/ecommerce/products/list/ProductCard'
+// import ProductListTable from '@views/apps/ecommerce/products/list/ProductListTable'
+// import ProductCard from '@views/apps/ecommerce/products/list/ProductCard'
 
 // Data Imports
 import { getEcommerceData } from '@/app/server/actions'
+import ProductCard from '@/views/b2b/sales-agents/requests/list/ProductCard'
+import ProductListTable from '@/views/b2b/sales-agents/requests/list/ProductListTable'
 
 /**
  * ! If you need data using an API call, uncomment the below API code, update the `process.env.API_URL` variable in the

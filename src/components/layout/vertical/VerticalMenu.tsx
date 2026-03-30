@@ -114,8 +114,12 @@ const VerticalMenu = ({ dictionary, scrollMenu }: Props) => {
         <MenuSection label={dictionary['navigation'].appsPages}>
           <SubMenu label={dictionary['navigation'].Reservations} icon={<i className='ri-ticket-line' />}>
             <MenuItem href={`/${locale}/apps/reservations/overview`}>{dictionary['navigation'].Overview}</MenuItem>
-            <MenuItem href={`/${locale}/apps/reservations/bookings`}>{dictionary['navigation'].bookings}</MenuItem>
-            <MenuItem href={`/${locale}/apps/calendar`} >
+            <MenuItem href={`/${locale}/apps/reservations/bookings`} 
+            exactMatch={false}
+            activeUrl='/apps/reservations/bookings'
+            >{dictionary['navigation'].bookings}</MenuItem>
+            
+            <MenuItem href={`/${locale}/apps/reservations/calendar`} >
             {dictionary['navigation'].calendar}
           </MenuItem>
           
@@ -332,9 +336,17 @@ const VerticalMenu = ({ dictionary, scrollMenu }: Props) => {
     
           <SubMenu label={dictionary['navigation'].non_iata_partners} icon={<i className='ri-group-line' />}>
             <MenuItem href={`/${locale}/b2b/non-iata/overview`}>{dictionary['navigation'].Overview}</MenuItem>
-            <MenuItem href={`/${locale}/b2b/non-iata/agents`}>{dictionary['navigation'].agentsDirectory}</MenuItem>
+            <MenuItem href={`/${locale}/b2b/non-iata/agents`} 
+            
+            exactMatch={false}
+            activeUrl='/b2b/non-iata/agents'
+            >{dictionary['navigation'].agentsDirectory}</MenuItem>
             <MenuItem href={`/${locale}/b2b/non-iata/wallets`}>{dictionary['navigation'].agentWalletsCredit}</MenuItem>
-            <MenuItem href={`/${locale}/b2b/non-iata/requests`}>{dictionary['navigation'].agentRequests}</MenuItem>
+            <MenuItem href={`/${locale}/b2b/non-iata/requests`}
+            
+            exactMatch={false}
+            activeUrl='/b2b/non-iata/requests'
+            >{dictionary['navigation'].agentRequests}</MenuItem>
             <MenuItem href={`/${locale}/b2b/non-iata/settings`}>{dictionary['navigation'].settings}</MenuItem>
             {/* <MenuItem href={`/${locale}/b2b/non-iata/course-details`}>
               {dictionary['navigation'].courseDetails}
@@ -342,16 +354,28 @@ const VerticalMenu = ({ dictionary, scrollMenu }: Props) => {
           </SubMenu>
           <SubMenu label={dictionary['navigation'].corporate_partners} icon={<i className='ri-group-line' />}>
             <MenuItem href={`/${locale}/b2b/corporate/overview`}>{dictionary['navigation'].Overview}</MenuItem>
-            <MenuItem href={`/${locale}/b2b/corporate/partners`}>{dictionary['navigation'].corporate_directory}</MenuItem>
+            <MenuItem href={`/${locale}/b2b/corporate/partners`}
+            
+            exactMatch={false}
+            activeUrl='/b2b/corporate/partners'
+            >{dictionary['navigation'].corporate_directory}</MenuItem>
             <MenuItem href={`/${locale}/b2b/corporate/credit-usage`}>{dictionary['navigation'].creditDept}</MenuItem>
-            <MenuItem href={`/${locale}/b2b/corporate/requests`}>{dictionary['navigation'].corporateRequests}</MenuItem>
+            <MenuItem href={`/${locale}/b2b/corporate/requests`}
+            
+            exactMatch={false}
+            activeUrl='/b2b/corporate/requests'
+            >{dictionary['navigation'].corporateRequests}</MenuItem>
             <MenuItem href={`/${locale}/b2b/corporate/settings`}>{dictionary['navigation'].settings}</MenuItem>
           </SubMenu>
 
           <SubMenu label={dictionary['navigation'].sales_agents} icon={<i className='ri-group-line' />}>
             <MenuItem href={`/${locale}/b2b/sales-agents/overview`}>{dictionary['navigation'].Overview}</MenuItem>
-            <MenuItem href={`/${locale}/b2b/sales-agents/agents`}>{dictionary['navigation'].sales_agents}</MenuItem>
-            <MenuItem href={`/${locale}/b2b/sales-agents/requests`}>{dictionary['navigation'].salesAgentRequests}</MenuItem>
+            {/* <MenuItem href={`/${locale}/b2b/sales-agents/agents`}>{dictionary['navigation'].sales_agents}</MenuItem> */}
+            <MenuItem href={`/${locale}/b2b/sales-agents/requests`}
+            
+            exactMatch={false}
+            activeUrl='/b2b/sales-agents/requests'
+            >{dictionary['navigation'].salesAgentRequests}</MenuItem>
             <MenuItem href={`/${locale}/b2b/sales-agents/settings`}>{dictionary['navigation'].settings}</MenuItem>
           </SubMenu>
         </MenuSection>
