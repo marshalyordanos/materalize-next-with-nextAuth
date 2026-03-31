@@ -24,52 +24,52 @@ type DataType = {
 const data: DataType[] = [
   {
     avatarSrc: '/images/avatars/4.png',
-    title: 'Call with Woods',
-    subtitle: '21 Jul | 08:20-10:30',
-    chipLabel: 'Business',
-    chipColor: 'primary'
+    title: 'Lost Baggage Reported',
+    subtitle: '21 Jul | 08:20',
+    chipLabel: 'Complaint',
+    chipColor: 'error'
   },
   {
     avatarSrc: '/images/avatars/5.png',
-    title: 'Conference call',
-    subtitle: '24 Jul | 11:30-12:00',
-    chipLabel: 'Meditation',
+    title: 'Cabin Crew Politeness',
+    subtitle: '22 Jul | 14:12',
+    chipLabel: 'Feedback',
     chipColor: 'success'
   },
   {
     avatarSrc: '/images/avatars/3.png',
-    title: 'Meeting with Mark',
-    subtitle: '28 Jul | 05:00-6:45',
-    chipLabel: 'Dinner',
-    chipColor: 'warning'
+    title: 'Seat Comfort Issue',
+    subtitle: '23 Jul | 17:03',
+    chipLabel: 'Complaint',
+    chipColor: 'error'
   },
   {
     avatarSrc: '/images/avatars/2.png',
-    title: 'Meeting with Oakland',
-    subtitle: '03 Aug | 07:00-8:30',
-    chipLabel: 'Meetup',
-    chipColor: 'secondary'
+    title: 'Food Quality Excellent',
+    subtitle: '24 Jul | 09:25',
+    chipLabel: 'Feedback',
+    chipColor: 'success'
   },
   {
     avatarSrc: '/images/avatars/8.png',
-    title: 'Meeting in Oakland',
-    subtitle: '14 Aug | 04:15-05:30',
-    chipLabel: 'Dinner',
+    title: 'Delayed Flight Notice',
+    subtitle: '24 Jul | 13:40',
+    chipLabel: 'Complaint',
     chipColor: 'error'
   },
   {
     avatarSrc: '/images/avatars/7.png',
-    title: 'Meeting with Carl',
-    subtitle: '05 Oct | 10:00-12:45',
-    chipLabel: 'Business',
-    chipColor: 'primary'
+    title: 'Check-in Staff Appreciation',
+    subtitle: '25 Jul | 08:55',
+    chipLabel: 'Feedback',
+    chipColor: 'success'
   }
 ]
 
 const Transactions = () => {
   return (
     <Card>
-      <CardHeader title='Meeting Schedule' action={<OptionMenu options={['Refresh', 'Share', 'Reschedule']} />} />
+      <CardHeader title='Recent Feedback & Complaints' action={<OptionMenu options={['Refresh', 'Share', 'Reschedule']} />} />
       <CardContent className='flex flex-col gap-6'>
         {data.map((item, index) => (
           <div key={index} className='flex items-center gap-4'>

@@ -7,12 +7,39 @@ import Typography from '@mui/material/Typography'
 import CardContent from '@mui/material/CardContent'
 import { useTheme } from '@mui/material/styles'
 
+// React Imports
+import { useState, useEffect } from 'react'
+
 // Third-party Components
 import classnames from 'classnames'
+
+const dailySummaries = [
+  {
+    label: 'Platform Gross Revenue',
+    value: '500k Br.',
+    subtext: '',
+    buttonLabel: 'View Revenue'
+  },
+  {
+    label: 'Highest Selling Airline Today',
+    value: 'Ethiopian Airlines',
+    subtext: '',
+    buttonLabel: 'View Airline Stats'
+  }
+]
 
 const Award = () => {
   // Hooks
   const theme = useTheme()
+  const [currentSummary, setCurrentSummary] = useState(0)
+
+  // Alternate summary every 6 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentSummary(prev => (prev + 1) % dailySummaries.length)
+    }, 6000)
+    return () => clearInterval(interval)
+  }, [])
 
   return (
     <Card className='relative bs-full'>
@@ -20,18 +47,22 @@ const Award = () => {
         <div className='flex flex-col items-start gap-2.5'>
           <div className='flex flex-col'>
             <Typography variant='h5'>
-              Congratulations <span className='font-bold'>Norris!</span> 🎉
+              Daily Highlight <span className='font-bold'>✈️</span>
             </Typography>
-            <Typography variant='subtitle1'>Best seller of the month</Typography>
+            <Typography variant='subtitle1'>
+              {dailySummaries[currentSummary].label}
+            </Typography>
           </div>
           <div className='flex flex-col'>
             <Typography variant='h5' color='primary.main'>
-              $42.8k
+              {dailySummaries[currentSummary].value}
             </Typography>
-            <Typography>78% of target 🚀</Typography>
+            <Typography>
+              {dailySummaries[currentSummary].subtext}
+            </Typography>
           </div>
           <Button size='small' variant='contained'>
-            View Sales
+            {dailySummaries[currentSummary].buttonLabel}
           </Button>
         </div>
         <img

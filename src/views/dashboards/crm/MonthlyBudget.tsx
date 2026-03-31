@@ -120,18 +120,23 @@ const MonthlyBudget = () => {
     ]
   }
 
+  // Updated for Monthly Revenue: example data for revenue flow across 8 points (weeks/days in the month)
+  const revenueData = [0, 4300, 9000, 14200, 13100, 20750, 25500, 32600]
+
   return (
     <Card>
-      <CardHeader title='Monthly Budget' action={<OptionMenu options={['Refresh', 'Update', 'Share']} />} />
+      <CardHeader title='Monthly Revenue' action={<OptionMenu options={['Refresh', 'Update', 'Share']} />} />
       <CardContent className='flex flex-col gap-6'>
         <AppReactApexCharts
           type='area'
           height={248}
           width='100%'
           options={options}
-          series={[{ name: 'Traffic Rate', data: [0, 85, 25, 125, 90, 250, 200, 350] }]}
+          series={[{ name: 'Monthly Revenue', data: revenueData }]}
         />
-        <Typography>Last month you had $2.42 expense transactions, 12 savings entries and 4 bills.</Typography>
+        <Typography>
+          Use this chart to track your financial flow over the month. Last month you generated $32,600 in total revenue.
+        </Typography>
       </CardContent>
     </Card>
   )

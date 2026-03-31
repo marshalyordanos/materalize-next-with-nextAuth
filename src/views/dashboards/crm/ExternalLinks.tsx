@@ -34,13 +34,13 @@ type DataType = {
 const data: DataType[] = [
   {
     sales: '$845k',
-    title: 'Google Analytics',
+    title: 'CBE',
     trendNumber: '82%',
     trend: 'down'
   },
   {
     sales: '$12.5k',
-    title: 'Facebook Ads',
+    title: 'Tele Birr',
     trendNumber: '52%',
     trend: 'up'
   }
@@ -48,11 +48,11 @@ const data: DataType[] = [
 
 const series = [
   {
-    name: 'Google Analytics',
+    name: 'CBE',
     data: [155, 135, 320, 100, 150, 335, 160]
   },
   {
-    name: 'Facebook Ads',
+    name: 'Tele Birr',
     data: [110, 235, 125, 230, 215, 115, 200]
   }
 ]
@@ -187,7 +187,7 @@ const ExternalLinks = () => {
 
   return (
     <Card>
-      <CardHeader title='External Links' action={<OptionMenu options={['Refresh', 'Update', 'Share']} />} />
+      <CardHeader title='Payment Gateway Usage' action={<OptionMenu options={['Refresh', 'Update', 'Share']} />} />
       <CardContent className='flex flex-col gap-10 pbs-5'>
         <AppReactApexCharts type='bar' height={260} width='100%' series={series} options={options} />
         <div className='overflow-x-auto'>

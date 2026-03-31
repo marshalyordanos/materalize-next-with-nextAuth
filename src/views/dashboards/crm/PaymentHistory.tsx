@@ -19,64 +19,65 @@ import OptionMenu from '@core/components/option-menu'
 // Style Imports
 import tableStyles from '@core/styles/table.module.css'
 
+// Map to: Recent Transactions - bookings feed
 type DataType = {
   date: string
-  spend: string
-  balance: string
-  imgName: string
-  cardType: string
-  cardNumber: string
+  spend: string // now Total Amount
+  balance: string // now Payment Status
+  imgName: string // PaymentMethod icons
+  cardType: string // Customer Name (for subtitle)
+  cardNumber: string // PNR (e.g. 7L93NQ)
 }
 
-// Vars
+// Recent booking transactions
 const data: DataType[] = [
   {
-    spend: '-$2,820',
-    balance: '$10,450',
-    cardType: 'Credit Card',
-    cardNumber: '*4399',
+    spend: '$512.00',
+    balance: 'Paid',
+    cardType: 'Marshal Y.',
+    cardNumber: '7L93NQ',
     imgName: 'visa',
     date: '05/Jan'
   },
   {
-    spend: '-$345',
-    balance: '$8,709',
-    cardType: 'Debit Card',
-    cardNumber: '*5545',
+    spend: '$1,240.20',
+    balance: 'Failed',
+    cardType: 'Alison H.',
+    cardNumber: 'N8Q1SI',
     imgName: 'mastercard',
-    date: '12/Feb'
+    date: '09/Jan'
   },
   {
-    spend: '-$2,820',
-    balance: '$10,450',
-    cardType: 'ATM Card',
-    cardNumber: '*9860',
+    spend: '$278.60',
+    balance: 'Paid',
+    cardType: 'Rajesh P.',
+    cardNumber: '4LLD9Q',
     imgName: 'american-express',
-    date: '24/Feb'
+    date: '21/Jan'
   },
   {
-    spend: '-$2,820',
-    balance: '$10,450',
-    cardType: 'Credit Card',
-    cardNumber: '*4300',
+    spend: '$845.30',
+    balance: 'Paid',
+    cardType: 'Simone D.',
+    cardNumber: '0JK77M',
     imgName: 'visa',
-    date: '08/Mar'
+    date: '02/Feb'
   },
   {
-    spend: '-$2,820',
-    balance: '$10,450',
-    cardType: 'Debit Card',
-    cardNumber: '*5545',
+    spend: '$369.90',
+    balance: 'Paid',
+    cardType: 'Ahmed S.',
+    cardNumber: 'SI9KLP',
     imgName: 'mastercard',
-    date: '15/Apr'
+    date: '10/Feb'
   },
   {
-    spend: '-$2,820',
-    balance: '$10,450',
-    cardType: 'Credit Card',
-    cardNumber: '*4399',
+    spend: '$213.45',
+    balance: 'Failed',
+    cardType: 'Gladys B.',
+    cardNumber: '7TQ44Z',
     imgName: 'visa',
-    date: '28/Apr'
+    date: '18/Feb'
   }
 ]
 
@@ -90,16 +91,16 @@ const PaymentHistory = ({ serverMode }: { serverMode: SystemMode }) => {
   return (
     <Card>
       <CardHeader
-        title='Payment History'
+        title='Recent Transactions'
         action={<OptionMenu options={['Last 28 Days', 'Last Month', 'Last Year']} />}
       />
       <div className='overflow-x-auto pbe-3'>
         <table className={tableStyles.table}>
           <thead className='uppercase'>
             <tr className='border-be'>
-              <th className='bg-transparent bs-11 font-normal'>Card</th>
+              <th className='bg-transparent bs-11 font-normal'>PNR</th>
               <th className='bg-transparent bs-11 text-center font-normal'>Date</th>
-              <th className='bg-transparent bs-11 text-end font-normal'>Spend</th>
+              <th className='bg-transparent bs-11 text-end font-normal'>Amount</th>
             </tr>
           </thead>
           <tbody>
@@ -120,20 +121,24 @@ const PaymentHistory = ({ serverMode }: { serverMode: SystemMode }) => {
                       <Typography color='text.primary' className='font-medium'>
                         {row.cardNumber}
                       </Typography>
+                      {/* Payment subtitle → Customer Name */}
                       <Typography variant='body2'>{row.cardType}</Typography>
                     </div>
                   </div>
                 </td>
                 <td className='text-center'>
+                  {/* Date */}
                   <Typography variant='body2'>{row.date}</Typography>
+                  {/* Payment Status below date */}
+                  <Typography variant='body2' color={row.balance === 'Paid' ? 'success.main' : 'error.main'}>
+                    {row.balance}
+                  </Typography>
                 </td>
                 <td className='text-end'>
-                  <div className='flex flex-col'>
-                    <Typography color='text.primary' className='font-medium'>
-                      {row.spend}
-                    </Typography>
-                    <Typography variant='body2'>{row.balance}</Typography>
-                  </div>
+                  {/* Amount */}
+                  <Typography color='text.primary' className='font-medium'>
+                    {row.spend}
+                  </Typography>
                 </td>
               </tr>
             ))}

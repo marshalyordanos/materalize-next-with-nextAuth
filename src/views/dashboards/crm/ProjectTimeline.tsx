@@ -169,73 +169,134 @@ const ProjectTimeline = () => {
         </Grid>
         <Grid size={{ xs: 12, sm: 4 }} className='flex flex-col'>
           <CardHeader
-            title='Project List'
-            subheader='3 Ongoing Projects'
+            title='Action Required / Alerts'
+            subheader='4 Actions Required'
             action={<OptionMenu options={['Refresh', 'Update', 'Share']} />}
           />
           <CardContent className='flex grow flex-col justify-center gap-6'>
             <div className='flex items-center gap-3'>
               <CustomAvatar skin='light' color='primary' variant='rounded'>
+                {/* Pending Ticketing Queue - envelope icon */}
                 <svg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'>
                   <path
-                    d='M17 18.8187H7V6.09144H17V18.8187ZM17 2.45508H7C5.89 2.45508 5 3.26417 5 4.27326V20.6369C5 21.1191 5.21071 21.5816 5.58579 21.9225C5.96086 22.2635 6.46957 22.4551 7 22.4551H17C17.5304 22.4551 18.0391 22.2635 18.4142 21.9225C18.7893 21.5816 19 21.1191 19 20.6369V4.27326C19 3.26417 18.1 2.45508 17 2.45508Z'
-                    fill='currentColor'
+                    d='M3 6.75V17.25C3 18.4926 4.00736 19.5 5.25 19.5H18.75C19.9926 19.5 21 18.4926 21 17.25V6.75C21 5.50736 19.9926 4.5 18.75 4.5H5.25C4.00736 4.5 3 5.50736 3 6.75Z'
+                    stroke='currentColor'
+                    strokeWidth='1.5'
+                  />
+                  <path
+                    d='M3 6.75L12 13.5L21 6.75'
+                    stroke='currentColor'
+                    strokeWidth='1.5'
                   />
                 </svg>
               </CustomAvatar>
               <div className='flex flex-col gap-0.5'>
                 <Typography color='text.primary' className='font-medium'>
-                  IOS Application
+                  Pending Ticketing Queue
                 </Typography>
-                <Typography variant='body2'>Task 840/2.5k</Typography>
+                <Typography variant='body2'>5 Unassigned</Typography>
               </div>
             </div>
             <div className='flex items-center gap-3'>
-              <CustomAvatar skin='light' color='success' variant='rounded'>
+              <CustomAvatar skin='light' color='error' variant='rounded'>
+                {/* Failed Transactions - warning/error icon */}
                 <svg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'>
-                  <path
-                    d='M19 9.45508L20.25 6.70508L23 5.45508L20.25 4.20508L19 1.45508L17.75 4.20508L15 5.45508L17.75 6.70508L19 9.45508ZM11.5 9.95508L9 4.45508L6.5 9.95508L1 12.4551L6.5 14.9551L9 20.4551L11.5 14.9551L17 12.4551L11.5 9.95508ZM19 15.4551L17.75 18.2051L15 19.4551L17.75 20.7051L19 23.4551L20.25 20.7051L23 19.4551L20.25 18.2051L19 15.4551Z'
+                  <circle
+                    cx='12'
+                    cy='12'
+                    r='10'
+                    stroke='currentColor'
+                    strokeWidth='1.5'
+                  />
+                  <rect
+                    x='11'
+                    y='7'
+                    width='2'
+                    height='7'
+                    rx='1'
+                    fill='currentColor'
+                  />
+                  <rect
+                    x='11'
+                    y='16'
+                    width='2'
+                    height='2'
+                    rx='1'
                     fill='currentColor'
                   />
                 </svg>
               </CustomAvatar>
               <div className='flex flex-col gap-0.5'>
                 <Typography color='text.primary' className='font-medium'>
-                  Web Application
+                  Failed Transactions
                 </Typography>
-                <Typography variant='body2'>Task 99/1.42k</Typography>
+                <Typography variant='body2'>2 Alerts</Typography>
               </div>
             </div>
             <div className='flex items-center gap-3'>
               <CustomAvatar skin='light' color='secondary' variant='rounded'>
-                <svg width='24' height='24' viewBox='0 0 20 21' fill='none' xmlns='http://www.w3.org/2000/svg'>
+                {/* Cancelled Bookings - X in a box icon */}
+                <svg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'>
+                  <rect
+                    x='4'
+                    y='4'
+                    width='16'
+                    height='16'
+                    rx='2'
+                    stroke='currentColor'
+                    strokeWidth='1.5'
+                  />
                   <path
-                    d='M16.6666 3.83331H3.33329C2.40829 3.83331 1.67496 4.57498 1.67496 5.49998L1.66663 15.5C1.66663 16.425 2.40829 17.1666 3.33329 17.1666H16.6666C17.5916 17.1666 18.3333 16.425 18.3333 15.5V5.49998C18.3333 4.57498 17.5916 3.83331 16.6666 3.83331ZM16.6666 15.5H3.33329V10.5H16.6666V15.5ZM16.6666 7.16665H3.33329V5.49998H16.6666V7.16665Z'
-                    fill='currentColor'
+                    d='M9 9L15 15'
+                    stroke='currentColor'
+                    strokeWidth='1.5'
+                    strokeLinecap='round'
+                  />
+                  <path
+                    d='M15 9L9 15'
+                    stroke='currentColor'
+                    strokeWidth='1.5'
+                    strokeLinecap='round'
                   />
                 </svg>
               </CustomAvatar>
               <div className='flex flex-col gap-0.5'>
                 <Typography color='text.primary' className='font-medium'>
-                  Bank Dashboard
+                  Cancelled Bookings
                 </Typography>
-                <Typography variant='body2'>Task 58/100</Typography>
+                <Typography variant='body2'>1 Today</Typography>
               </div>
             </div>
             <div className='flex items-center gap-3'>
               <CustomAvatar skin='light' color='info' variant='rounded'>
+                {/* Pending Approvals - check with clock */}
                 <svg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'>
+                  <circle
+                    cx='12'
+                    cy='12'
+                    r='9'
+                    stroke='currentColor'
+                    strokeWidth='1.5'
+                  />
                   <path
-                    d='M16 11.4551H15V3.45508C15 2.35508 14.1 1.45508 13 1.45508H11C9.9 1.45508 9 2.35508 9 3.45508V11.4551H8C5.24 11.4551 3 13.6951 3 16.4551V23.4551H21V16.4551C21 13.6951 18.76 11.4551 16 11.4551ZM19 21.4551H17V18.4551C17 17.9051 16.55 17.4551 16 17.4551C15.45 17.4551 15 17.9051 15 18.4551V21.4551H13V18.4551C13 17.9051 12.55 17.4551 12 17.4551C11.45 17.4551 11 17.9051 11 18.4551V21.4551H9V18.4551C9 17.9051 8.55 17.4551 8 17.4551C7.45 17.4551 7 17.9051 7 18.4551V21.4551H5V16.4551C5 14.8051 6.35 13.4551 8 13.4551H16C17.65 13.4551 19 14.8051 19 16.4551V21.4551Z'
-                    fill='currentColor'
+                    d='M12 8V12L14.5 13.5'
+                    stroke='currentColor'
+                    strokeWidth='1.5'
+                    strokeLinecap='round'
+                  />
+                  <path
+                    d='M17 11.5C17 14.5376 14.5376 17 11.5 17C9.01472 17 7 14.9853 7 12.5C7 11.1736 7.52333 9.99025 8.38197 9.16025'
+                    stroke='currentColor'
+                    strokeWidth='1.5'
+                    strokeLinecap='round'
                   />
                 </svg>
               </CustomAvatar>
               <div className='flex flex-col gap-0.5'>
                 <Typography color='text.primary' className='font-medium'>
-                  UI Kit Design
+                  Pending Approvals
                 </Typography>
-                <Typography variant='body2'>Task 120/350</Typography>
+                <Typography variant='body2'>4 Requests</Typography>
               </div>
             </div>
           </CardContent>

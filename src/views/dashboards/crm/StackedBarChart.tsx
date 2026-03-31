@@ -16,14 +16,15 @@ import type { ApexOptions } from 'apexcharts'
 const AppReactApexCharts = dynamic(() => import('@/libs/styles/AppReactApexCharts'))
 
 // Vars
+// === Modified for Flight App: Gross Revenue (Financial) Usage ===
 const series = [
   {
-    name: 'Earning',
-    data: [44, 24, 56, 34, 47]
+    name: 'Gross Revenue',
+    data: [500000, 600000, 550000, 650000, 700000] // Example daily gross revenue amounts (Br.)
   },
   {
-    name: 'Expense',
-    data: [-27, -21, -31, -25, -31]
+    name: 'Refunds', // Optional: negative refunds for visual context
+    data: [-20000, -15000, -18000, -12000, -10000]
   }
 ]
 
@@ -174,10 +175,10 @@ const StackedBarChart = () => {
     <Card className='bs-full flex flex-col'>
       <CardContent>
         <div className='flex flex-wrap items-center gap-1'>
-          <Typography variant='h5'>$88.5k</Typography>
-          <Typography color='error.main'>-18%</Typography>
+          <Typography variant='h5'>Br. 3.0M</Typography>
+          <Typography color='error.main'>-1.2%</Typography>
         </div>
-        <Typography variant='subtitle1'>Total Profit</Typography>
+        <Typography variant='subtitle1'>Gross Revenue</Typography>
       </CardContent>
       <CardContent className='flex grow items-center'>
         <AppReactApexCharts type='bar' height={84} width='100%' options={options} series={series} />

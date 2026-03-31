@@ -53,10 +53,10 @@ const DashboardCRM = async () => {
       </Grid>
       <Grid size={{ xs: 12, md: 2, sm: 3 }}>
         <CardStatVertical
-          stats='155k'
-          title='Total Orders'
+          stats='1.5k'
+          title='Total Bookings'
           trendNumber='22%'
-          chipText='Last 4 Month'
+          chipText='Today'
           avatarColor='primary'
           avatarIcon='ri-shopping-cart-line'
           avatarSkin='light'
@@ -65,12 +65,12 @@ const DashboardCRM = async () => {
       </Grid>
       <Grid size={{ xs: 12, sm: 3, md: 2 }}>
         <CardStatVertical
-          stats='$13.4k'
-          title='Total Sales'
+          stats='820'
+          title='Active Users'
           trendNumber='38%'
-          chipText='Last Six Months'
+          chipText='Today'
           avatarColor='success'
-          avatarIcon='ri-handbag-line'
+          avatarIcon='ri-user-follow-line'
           avatarSkin='light'
           chipColor='secondary'
         />

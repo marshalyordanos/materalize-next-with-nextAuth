@@ -84,7 +84,7 @@ const VerticalMenu = ({ dictionary, scrollMenu }: Props) => {
         <SubMenu
           label={dictionary['navigation'].Insights}
           icon={<i className='ri-home-smile-line' />}
-          suffix={<Chip label='5' size='small' color='error' />}
+          // suffix={<Chip label='5' size='small' color='error' />}
         >
           <MenuItem href={`/${locale}/insights/overview`}>{dictionary['navigation'].Overview}</MenuItem>
           <MenuItem href={`/${locale}/insights/operations`}>{dictionary['navigation'].Operations}</MenuItem>
@@ -111,7 +111,7 @@ const VerticalMenu = ({ dictionary, scrollMenu }: Props) => {
           </MenuItem>
         </SubMenu> */}
 
-        <MenuSection label={dictionary['navigation'].appsPages}>
+        <MenuSection label={dictionary['navigation'].operations}>
           <SubMenu label={dictionary['navigation'].Reservations} icon={<i className='ri-ticket-line' />}>
             <MenuItem href={`/${locale}/apps/reservations/overview`}>{dictionary['navigation'].Overview}</MenuItem>
             <MenuItem href={`/${locale}/apps/reservations/bookings`} 
@@ -164,7 +164,7 @@ const VerticalMenu = ({ dictionary, scrollMenu }: Props) => {
 
 
           <SubMenu label={dictionary['navigation'].crm} icon={<i className='ri-user-line' />}>
-          <MenuItem href={`/${locale}/apps/crm/passengers`}>{dictionary['navigation'].customers}</MenuItem>
+          <MenuItem href={`/${locale}/apps/crm/passengers`}>{dictionary['navigation'].passengers}</MenuItem>
           <MenuItem href={`/${locale}/apps/crm/feedbacks`}>{dictionary['navigation'].feedbacks}</MenuItem>
           <MenuItem href={`/${locale}/apps/crm/chat`}>{dictionary['navigation'].chat}</MenuItem>
           </SubMenu>
@@ -172,8 +172,8 @@ const VerticalMenu = ({ dictionary, scrollMenu }: Props) => {
           <SubMenu label={dictionary['navigation'].flight} icon={<i className='ri-plane-line' />}>
             <MenuItem href={`/${locale}/apps/flight/airports-cities`}>{dictionary['navigation'].Airports_Cities}</MenuItem>
             <MenuItem href={`/${locale}/apps/flight/route-management`}>{dictionary['navigation'].Route_Management}</MenuItem>
-            <MenuItem href={`/${locale}/apps/flight/dashboard`}>{dictionary['navigation'].dashboard}</MenuItem>
-            <MenuItem href={`/${locale}/apps/flight/fleet`}>{dictionary['navigation'].fleet}</MenuItem>
+            {/* <MenuItem href={`/${locale}/apps/flight/dashboard`}>{dictionary['navigation'].dashboard}</MenuItem> */}
+            {/* <MenuItem href={`/${locale}/apps/flight/fleet`}>{dictionary['navigation'].fleet}</MenuItem> */}
           </SubMenu>
 
           

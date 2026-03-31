@@ -20,16 +20,17 @@ import OptionMenu from '@core/components/option-menu'
 // Styled Component Imports
 const AppReactApexCharts = dynamic(() => import('@/libs/styles/AppReactApexCharts'))
 
+// Data representing Revenue (line) and Ticket Volume (bar) over the last 7 days
 const series = [
   {
-    name: 'Sales',
+    name: 'Ticket Volume',
     type: 'column',
-    data: [85, 68, 56, 65, 65, 50, 39]
+    data: [120, 98, 135, 150, 126, 110, 101]
   },
   {
     type: 'line',
-    name: 'Sales',
-    data: [63, 38, 31, 45, 46, 27, 18]
+    name: 'Gross Revenue',
+    data: [4200, 3900, 4750, 5000, 4700, 4550, 4380]
   }
 ]
 
@@ -49,8 +50,8 @@ const WeeklyOverview = () => {
         colors: {
           ranges: [
             {
-              to: 50,
-              from: 40,
+              to: 100,
+              from: 120, // adjust as Ticket Volume is now higher
               color: 'var(--mui-palette-primary-main)'
             }
           ]
@@ -95,20 +96,22 @@ const WeeklyOverview = () => {
       axisTicks: { show: false },
       axisBorder: { show: false }
     },
-    yaxis: {
-      min: 0,
-      max: 90,
-      show: true,
-      tickAmount: 3,
-      labels: {
-        offsetX: -10,
-        formatter: value => `${value > 999 ? `${(value / 1000).toFixed(0)}` : value}k`,
-        style: {
-          fontSize: '0.8125rem',
-          colors: 'var(--mui-palette-text-disabled)'
+    yaxis: [
+      {
+        min: 0,
+        max: 5500,
+        show: true,
+        tickAmount: 3,
+        labels: {
+          offsetX: -10,
+          formatter: value => `${value > 999 ? `${(value / 1000).toFixed(1)}` : value}k`,
+          style: {
+            fontSize: '0.8125rem',
+            colors: 'var(--mui-palette-text-disabled)'
+          }
         }
       }
-    },
+    ],
     responsive: [
       {
         breakpoint: theme.breakpoints.values.xl,
@@ -190,12 +193,12 @@ const WeeklyOverview = () => {
 
   return (
     <Card>
-      <CardHeader title='Weekly Overview' action={<OptionMenu options={['Refresh', 'Update', 'Share']} />} />
+      <CardHeader title='Revenue & Booking Trend' action={<OptionMenu options={['Last 7 Days', 'Last Week', 'Last Month', 'This Year', 'Last Year']} />} />
       <CardContent className='flex flex-col gap-6'>
         <AppReactApexCharts type='line' height={186} width='100%' series={series} options={options} />
         <div className='flex items-center gap-4'>
-          <Typography variant='h4'>62%</Typography>
-          <Typography>Your sales performance is 45% 😎 better compared to last month</Typography>
+          <Typography variant='h4'>+7%</Typography>
+          <Typography>Your revenue and ticket volume increased compared to last week</Typography>
         </div>
         <Button variant='contained' color='primary'>
           Details

@@ -22,16 +22,20 @@ const OrganicSessions = () => {
   // Hooks
   const theme = useTheme()
 
+  // Labels and booking status values for Today
+  const bookingLabels = ['Successful', 'Pending', 'Failed', 'Cancelled']
+  const bookingSeries = [45, 12, 5, 8] // Example: 45 successful, 12 pending, 5 failed, 8 cancelled bookings
+  const totalBookings = bookingSeries.reduce((sum, val) => sum + val, 0)
+
   const options: ApexOptions = {
     chart: {
       sparkline: { enabled: true }
     },
     colors: [
-      'var(--mui-palette-warning-main)',
-      'rgba(var(--mui-palette-warning-mainChannel) / 0.8)',
-      'rgba(var(--mui-palette-warning-mainChannel) / 0.6)',
-      'rgba(var(--mui-palette-warning-mainChannel) / 0.4)',
-      'rgba(var(--mui-palette-warning-mainChannel) / 0.2)'
+      'var(--mui-palette-success-main)',
+      'var(--mui-palette-warning-main)', // Pending
+      'var(--mui-palette-error-main)',   // Failed
+      'var(--mui-palette-secondary-main)' // Cancelled
     ],
     grid: {
       padding: {
@@ -60,7 +64,7 @@ const OrganicSessions = () => {
     tooltip: { enabled: false },
     dataLabels: { enabled: false },
     stroke: { width: 4, lineCap: 'round', colors: ['var(--mui-palette-background-paper)'] },
-    labels: ['USA', 'India', 'Canada', 'Japan', 'France'],
+    labels: bookingLabels,
     states: {
       hover: {
         filter: { type: 'none' }
@@ -87,15 +91,16 @@ const OrganicSessions = () => {
               offsetY: -15,
               fontWeight: 500,
               fontSize: '1.75rem',
-              formatter: value => `${value}k`,
+              formatter: value => `${value}`,
               color: 'var(--mui-palette-text-primary)'
             },
             total: {
               show: true,
-              label: '2022',
+              label: 'Total Bookings',
               fontSize: '1rem',
               color: 'var(--mui-palette-text-secondary)',
-              formatter: value => `${value.globals.seriesTotals.reduce((total: number, num: number) => total + num)}k`
+              formatter: value =>
+                `${value.globals.seriesTotals.reduce((total: number, num: number) => total + num, 0)}`
             }
           }
         }
@@ -106,11 +111,19 @@ const OrganicSessions = () => {
   return (
     <Card>
       <CardHeader
-        title='Organic Sessions'
-        action={<OptionMenu options={['Last 28 Days', 'Last Month', 'Last Year']} />}
+        title="Today's Booking Status"
+        action={
+          <OptionMenu options={['Today', 'Last Week', 'Last Month', 'This Year', 'Last Year']} />
+        }
       />
       <CardContent>
-        <AppReactApexCharts type='donut' height={373} width='100%' options={options} series={[13, 18, 18, 24, 16]} />
+        <AppReactApexCharts
+          type="donut"
+          height={373}
+          width="100%"
+          options={options}
+          series={bookingSeries}
+        />
       </CardContent>
     </Card>
   )

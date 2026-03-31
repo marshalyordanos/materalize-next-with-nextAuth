@@ -20,38 +20,39 @@ type DataProps = {
   chipColor: ThemeColor
 }
 
+// NOTE: Logos as icons for now, as per instruction. Data is mapped to airlines and revenue. 
 const Data: DataProps[] = [
   {
-    image: '/images/cards/social-facebook.png',
-    title: 'Facebook',
-    subtitle: 'Social Media',
-    visitors: '12,348',
+    image: '/images/icons/ethiopian.svg', // Replace with airline logo icons
+    title: 'Ethiopian Airlines',
+    subtitle: 'Africa',
+    visitors: '$42,580',
+    chipLabel: '+18%',
+    chipColor: 'success'
+  },
+  {
+    image: '/images/icons/emirates.svg',
+    title: 'Emirates',
+    subtitle: 'Middle East',
+    visitors: '$39,390',
     chipLabel: '+12%',
     chipColor: 'success'
   },
   {
-    image: '/images/cards/social-dribbble.png',
-    title: 'Dribbble',
-    subtitle: 'Community',
-    visitors: '8,450',
-    chipLabel: '+32%',
+    image: '/images/icons/turkish.svg',
+    title: 'Turkish Airlines',
+    subtitle: 'Europe',
+    visitors: '$28,540',
+    chipLabel: '+7%',
     chipColor: 'success'
   },
   {
-    image: '/images/cards/social-twitter.png',
-    title: 'Twitter',
-    subtitle: 'Social Media',
-    visitors: '350',
-    chipLabel: '-8%',
+    image: '/images/icons/kenya.svg',
+    title: 'Kenya Airways',
+    subtitle: 'Africa',
+    visitors: '$21,985',
+    chipLabel: '-5%',
     chipColor: 'error'
-  },
-  {
-    image: '/images/cards/social-instagram.png',
-    title: 'Instagram',
-    subtitle: 'Social Media',
-    visitors: '25,566',
-    chipLabel: '+45%',
-    chipColor: 'success'
   }
 ]
 
@@ -59,17 +60,17 @@ const SocialNetworkVisits = () => {
   return (
     <Card>
       <CardHeader
-        title='Social Network Visits'
-        action={<OptionMenu options={['Last 28 Days', 'Last Month', 'Last Year']} />}
+        title='Top Performing Airlines'
+        action={<OptionMenu options={['Last 7 Days', 'Last Week', 'Last Month', 'This Year', 'Last Year']} />}
       />
       <CardContent className='flex flex-col gap-6'>
         <div>
           <div className='flex items-center'>
-            <Typography variant='h4'>$24,895</Typography>
+            <Typography variant='h4'>$132,495</Typography>
             <i className='ri-arrow-up-s-line text-2xl text-success' />
             <Typography color='success.main'>62%</Typography>
           </div>
-          <Typography>Last 1 Year Visits</Typography>
+          <Typography>Total Generated Revenue</Typography>
         </div>
         <div className='flex flex-col gap-4 max-[1396px]:gap-6'>
           {Data.map((item, index) => (

@@ -16,7 +16,19 @@ import type { ApexOptions } from 'apexcharts'
 const AppReactApexCharts = dynamic(() => import('@/libs/styles/AppReactApexCharts'))
 
 // Vars
-const series = [35, 30, 23]
+// Usage: Show the percentage of Successful Bookings (green), Canceled Bookings (red), versus Total Flight Searches (gray).
+// Example Data: 460 successful bookings, 90 canceled bookings, 1200 total searches -> 
+// Successful: 460, Canceled: 90, Unconverted Searches: 1200-(460+90)=650
+const successfulBookings = 460
+const canceledBookings = 90
+const totalSearches = 1200
+const unconverted = totalSearches - (successfulBookings + canceledBookings)
+
+const series = [
+  ((successfulBookings / totalSearches) * 100).toFixed(1), // Success Percentage
+  ((canceledBookings / totalSearches) * 100).toFixed(1),   // Canceled Percentage
+  ((unconverted / totalSearches) * 100).toFixed(1)         // Unconverted Percentage
+]
 
 const DonutChart = () => {
   // Hooks
@@ -33,8 +45,16 @@ const DonutChart = () => {
         bottom: 13
       }
     },
-    colors: ['var(--mui-palette-primary-main)', 'var(--mui-palette-success-main)', 'var(--mui-palette-secondary-main)'],
-    labels: [`${new Date().getFullYear()}`, `${new Date().getFullYear() - 1}`, `${new Date().getFullYear() - 2}`],
+    colors: [
+      'var(--mui-palette-success-main)',   // Successful Bookings (green)
+      'var(--mui-palette-error-main)',     // Canceled Bookings (red)
+      'var(--mui-palette-secondary-main)'  // Unconverted Searches (gray)
+    ],
+    labels: [
+      'Successful Bookings',
+      'Canceled Bookings',
+      'Other Searches'
+    ],
     tooltip: {
       y: { formatter: (val: number) => `${val}%` }
     },
@@ -107,15 +127,25 @@ const DonutChart = () => {
     ]
   }
 
+  // Show main ratio in the header (conversion rate)
+  const conversionRate = ((successfulBookings / totalSearches) * 100).toFixed(1)
+
   return (
     <Card className='bs-full'>
       <CardContent className='pbe-0'>
         <div className='flex flex-wrap items-center gap-1'>
-          <Typography variant='h5'>$27.9k</Typography>
-          <Typography color='success.main'>+16%</Typography>
+          <Typography variant='h5'>{conversionRate}%</Typography>
+          {/* <Typography color='success.main'>Booking Conversion</Typography> */}
         </div>
-        <Typography variant='subtitle1'>Total Growth</Typography>
-        <AppReactApexCharts type='donut' height={127} width='100%' options={options} series={series} />
+        <Typography variant='subtitle1'>Booking Conversion</Typography>
+        <AppReactApexCharts
+          type='donut'
+          height={127}
+          width='100%'
+          options={options}
+          // Series must be numbers, not strings
+          series={series.map(val => Number(val))}
+        />
       </CardContent>
     </Card>
   )
